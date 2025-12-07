@@ -33,6 +33,7 @@ BTS_N_EXTENSION_STATIONS_EN = {"N24": "Khu Khot",
                               "N10": "Phahon Yothin 24",
                               "N9": "Ha Yaek Lat Phrao", }
 
+# Ticket types list (array)
 TicketType = ["SINGLEJOURNEY", "ADULT", "STUDENT", "SENIOR"]
 
 class BTS_N_Extension_Fare:
@@ -61,7 +62,7 @@ class BTS_N_Extension_Fare:
         self.net = BTS_N_Extension_Fare.FareCalProcess(self, MaxPrice, increaseFormula) # เรียกใช้ฟังก์ชันคำนวณค่าโดยสาร ส่งค่าทั้งหมดเข้า function แล้ว recursive function
 
     def FareCalProcess(self, MaxPrice, increaseFormula):                            # ฟังก์ชันคำนวณค่าโดยสาร (recursive function)
-        if self._index == 0: return self.net                                            # ถ้าตัวนับระยะทางเป็น 0 แล้ว หยุดการทำงาน
+        if self._index <= 0: return self.net                                            # ถ้าตัวนับระยะทางเป็น 0 แล้ว หยุดการทำงาน
         self.net += increaseFormula[self.loop]                                          # เพิ่มค่าโดยสารตามอัตราที่กำหนด ตามตัวนับตำแหน่งของลิสต์อัตราค่าโดยสารในรอบนั้น ๆ
         if self.loop < len(increaseFormula) - 1: self.loop += 1                         # ถ้าตัวนับตำแหน่งของลิสต์อัตราค่าโดยสารยังไม่เกินตำแหน่งสุดท้าย ให้เพิ่มค่าตัวนับขึ้น 1
         else: self.loop = 0                                                             # แต่ถ้าเกินแล้ว ให้วนกลับไป 0 ใหม่
